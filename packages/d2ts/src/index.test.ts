@@ -17,6 +17,26 @@ describe('dateToTimestamp', () => {
     expect(result).toBe(1669658460000);
   });
 
+  test('handles date string with timezone offset -0500', () => {
+    const result = dateToTimestamp('2022/11/28 00:01:00 -0500');
+    expect(result).toBe(1669611660000);
+  });
+
+  test('handles date string with timezone offset +0800', () => {
+    const result = dateToTimestamp('2025/06/16 03:41:35 +0800');
+    expect(result).toBe(1750016495000);
+  });
+
+  test('handles date string with timezone offset +08:00 (colon format)', () => {
+    const result = dateToTimestamp('2022/11/28 13:01:00 +08:00');
+    expect(result).toBe(1669611660000);
+  });
+
+  test('handles date string with Z (UTC)', () => {
+    const result = dateToTimestamp('2022-11-28T05:01:00Z');
+    expect(result).toBe(1669611660000);
+  });
+
   test('handles different date formats', () => {
     const result1 = dateToTimestamp('2022-11-28', 'UTC');
     const result2 = dateToTimestamp('2022/11/28', 'UTC');

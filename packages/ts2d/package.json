@@ -1,7 +1,7 @@
 {
   "name": "ts2d",
   "description": "Convert timestamp to date",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "prin <hi@prin.studio>",
   "license": "MIT",
   "homepage": "https://github.com/prinsss/ts2d",

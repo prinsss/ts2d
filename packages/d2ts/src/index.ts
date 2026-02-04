@@ -9,7 +9,14 @@ export function dateToTimestamp(
   dateString: string,
   tz: string = Intl.DateTimeFormat().resolvedOptions().timeZone,
 ): number {
-  return dayjs.tz(dateString, tz).valueOf();
+  // Check for timezone offset (e.g., +0800, -0500, +08:00, -05:00, Z)
+  const hasTimezoneOffset = /[+-]\d{2}:?\d{2}|Z$/i.test(dateString.trim());
+
+  if (hasTimezoneOffset) {
+    return dayjs(dateString).valueOf();
+  } else {
+    return dayjs.tz(dateString, tz).valueOf();
+  }
 }
 
 // CLI
