@@ -1,0 +1,27 @@
+{
+  "name": "d2ts",
+  "description": "Convert date to timestamp",
+  "version": "1.0.1",
+  "author": "prin <hi@prin.studio>",
+  "license": "MIT",
+  "homepage": "https://github.com/prinsss/ts2d",
+  "bugs": "https://github.com/prinsss/ts2d/issues",
+  "keywords": [
+    "date",
+    "timestamp",
+    "converter",
+    "time"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": "dist/index.js",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node --format esm && echo '#!/usr/bin/env node' | cat - dist/index.js > dist/index.temp.js && mv dist/index.temp.js dist/index.js && chmod +x dist/index.js",
+    "test": "bun test"
+  },
+  "dependencies": {}
+}
